@@ -28,7 +28,7 @@ permissions:
 
 jobs:
   version:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     if: github.repository == 'CyberStrikeus/CyberStrike'
     steps:
       - uses: actions/checkout@v3
@@ -57,7 +57,7 @@ jobs:
 
   build-app:
     needs: version
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     if: github.repository == 'CyberStrikeus/CyberStrike'
     steps:
       - uses: actions/checkout@v3
@@ -76,7 +76,7 @@ jobs:
 
   build-cli:
     needs: version
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     if: github.repository == 'CyberStrikeus/CyberStrike'
     steps:
       - uses: actions/checkout@v3
@@ -108,7 +108,7 @@ jobs:
       - build-cli
       - build-app
     if: ${{ !cancelled() && needs.build-cli.result == 'success' && needs.build-app.result == 'success' }}
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v3
 

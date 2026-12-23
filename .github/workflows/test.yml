@@ -9,7 +9,7 @@ on:
 jobs:
   unit:
     name: unit (linux)
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         shell: bash
@@ -32,7 +32,7 @@ jobs:
 
   required:
     name: test (linux)
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     needs:
       - unit
     if: always()
