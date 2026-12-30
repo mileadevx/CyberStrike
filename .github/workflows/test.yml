@@ -9,7 +9,7 @@ on:
 jobs:
   unit:
     name: unit (linux)
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}
     defaults:
       run:
         shell: bash
@@ -32,7 +32,7 @@ jobs:
 
   required:
     name: test (linux)
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}
     needs:
       - unit
     if: always()

@@ -6,7 +6,7 @@ on:
 
 jobs:
   check-duplicates:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}
     permissions:
       contents: read
       issues: write
