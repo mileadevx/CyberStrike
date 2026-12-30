@@ -33,7 +33,7 @@ jobs:
             runner: macos-15-intel
           - system: aarch64-darwin
             runner: macos-latest
-    runs-on: ${{ matrix.runner == 'ubuntu-24.04' && vars.CI_LINUX_RUNNER || matrix.runner == 'ubuntu-24.04-arm' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2404-arm' || matrix.runner }}
+    runs-on: ${{ matrix.runner == 'ubuntu-24.04' && vars.CI_LINUX_RUNNER || matrix.runner == 'ubuntu-24.04-arm' && vars.CI_LINUX_RUNNER_ARM || matrix.runner }}
 
     steps:
       - name: Checkout repository
